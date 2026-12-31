@@ -11,6 +11,8 @@ Ask one at a time. Accept "none". Offer a paste-ready answer format when asking 
 - TIN, circle, zone (from TIN certificate). Smart NID (10-digit) vs old NID (17-digit): both are the same person.
 - Married? Spouse a taxpayer? Children? Dependants?
 - Last return filed (year, date). Do you have its PDF or acknowledgement?
+- Any year skipped since the TIN was issued, by you or your spouse? See `late-and-missing-years.md`.
+- If your spouse files: any gift or loan between you this year? It must be the same amount in both returns.
 
 ## 2. Income (1 Jul - 30 Jun)
 - Employer, designation, shareholder director? Government pay scale or private?
@@ -18,6 +20,7 @@ Ask one at a time. Accept "none". Offer a paste-ready answer format when asking 
 - Tax deducted from salary?
 - Business or professional income? Rent? Agriculture/village income (and whose)? Dividends? Capital gains?
 - Bank interest, DPS profit, FDR interest, and tax deducted on each (bank certificates).
+- Paid from abroad (foreign client, employer, freelancing or content platform)? Then ask the questions in `foreign-income.md`.
 
 ## 3. Investments paid in the year (rebate)
 - DPS: bank, instalments paid in the year (statement). Mutual fund: purchases in year (fund tax certificate). Listed shares bought. Life/takaful premium. Provident fund. Zakat to government fund. Approved donations (receipt).

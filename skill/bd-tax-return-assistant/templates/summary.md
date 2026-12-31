@@ -21,3 +21,11 @@
 5. Change password if it was shared.
 
 **Next year**: 3 legal savings from next-year-planning.md.
+
+**After submission** (see after-submission.md)
+| | |
+|---|---|
+| Submitted on / by | |
+| Files held | Acknowledgement / Tax Certificate / Return / Challan |
+| Submitted net wealth = next year's opening | Tk |
+| Lines that differ from the last draft or the documents | |

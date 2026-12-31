@@ -8,6 +8,7 @@
     "setup": "npx playwright install chromium",
     "check": "node src/check.js",
     "check:example": "node src/check.js data/return.example.json",
+    "test": "node --test",
     "fill": "node src/fill.js"
   },
   "dependencies": {

@@ -116,7 +116,10 @@ npm run check:example                           # see a sample run
 cp .env.example .env
 cp data/return.example.json data/return.json   # enter your REAL figures
 npm run check
+npm run check -- data/return.json data/spouse.private.json   # also compare gifts, loans and gold with your spouse's file
+npm test                                        # self-tests of the calculations
 ```
+`check` also estimates the net wealth surcharge and car advance tax, and compares your opening net wealth with last year's filed return (`wealth.lastYear` in the data file). Mark entries between spouses with `"spouse": true` in both files.
 
 ### 3) Prepare your draft on the portal
 ```bash
@@ -144,7 +147,8 @@ bd-etax-assistant/
 ├── autofill/
 │   ├── src/check.js                 offline tax + wealth check
 │   ├── src/fill.js                  portal draft autofill (Playwright)
-│   ├── src/rules.js                 AY 2026-27 rates
+│   ├── src/rules.js                 AY 2026-27 rates, surcharge and car tax tables
+│   ├── src/crosscheck.js            last-year and spouse cross-checks
 │   ├── data/return.example.json     example data (copy → return.json)
 │   └── .env.example                 settings
 ├── docs/                            rules, wealth statement, portal guide, screenshots

@@ -15,7 +15,7 @@ Thanks for helping Bangladeshi taxpayers file with confidence.
 
 ## Workflow
 1. Fork, create a branch: `git checkout -b fix/rebate-rate-2027`
-2. Make changes; run `npm run check:example` (in `autofill/`) and confirm the Difference is still 0.
+2. Make changes; run `npm run check:example` and `npm test` (in `autofill/`) and confirm the Difference is still 0 and the tests pass.
 3. Open a pull request describing what changed and the source.
 
 ## Reporting issues

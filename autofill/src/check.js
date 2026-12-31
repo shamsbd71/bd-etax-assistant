@@ -3,7 +3,8 @@
 // find the real cause (see docs/WEALTH_STATEMENT.md). Do not pick numbers just to make it zero.
 import 'dotenv/config';
 import fs from 'node:fs';
-import { RULES, slabTax } from './rules.js';
+import { RULES, slabTax, motorCars, netWealthSurchargeRate, carAdvanceTax, environmentalSurcharge } from './rules.js';
+import { carryForward, spouseCheck } from './crosscheck.js';
 
 const file = process.argv[2] || process.env.RETURN_DATA || './data/return.json';
 if (!fs.existsSync(file)) {
@@ -29,9 +30,8 @@ const r = d.rebate || {};
 const dpsPaid = Math.min(sum(r.dps, 'deposit'), RULES.dpsAnnualCap);
 const eligible = dpsPaid + sum(r.mutualFund, 'amount') + (r.lifeInsurance || 0) + (r.listedShares || 0) + (r.zakatFund || 0);
 const gross = slabTax(taxable);
-const rebate = Math.min(eligible * RULES.rebateRateOnInvestment, taxable * RULES.rebateCapOfTaxable);
+const rebate = Math.min(eligible * RULES.rebateRateOnInvestment, taxable * RULES.rebateCapOfTaxable, RULES.rebateMax);
 const payable = gross > 0 ? Math.max(gross - rebate, RULES.minimumTax) : 0;
-const net = payable - tds;
 
 // Wealth statement
 const ex = d.expenses || {};
@@ -49,11 +49,20 @@ const assets =
 const liabilities = sum(d.liabilities, 'amountOwed');
 const diff = expected - (assets - liabilities);
 
+// Surcharge and car taxes
+const cars = motorCars(a.vehicles);
+const surcharge = Math.round(payable * netWealthSurchargeRate(assets - liabilities, cars.length, d.profile?.housePropertySqft));
+const carTaxDue = (a.vehicles || []).reduce((s, v) => s + carAdvanceTax(v), 0);
+const carTaxPaid = sum(a.vehicles, 'advanceTaxPaid'); // credit only what was actually paid
+const envSurcharge = environmentalSurcharge(a.vehicles);
+const net = payable + surcharge - tds - carTaxPaid;
+
 console.log(`\nAY ${RULES.year} estimate (the portal's calculation is final)\n`);
 console.table({
   'Total salary': fmt(salary), 'Exempt salary': fmt(exempt), 'Interest income': fmt(interest),
   'Approved donations': fmt(donation), 'Taxable income': fmt(taxable), 'Gross tax': fmt(gross),
-  'Rebate': fmt(rebate), 'Tax payable': fmt(payable), 'TDS credit': fmt(tds), 'Net to pay': fmt(net),
+  'Rebate': fmt(rebate), 'Tax payable': fmt(payable), 'Net wealth surcharge': fmt(surcharge),
+  'TDS credit': fmt(tds), 'Car advance tax paid': fmt(carTaxPaid), 'Net to pay': fmt(net),
 });
 console.table({
   'Opening net wealth': fmt(w.openingNetWealth || 0), 'Sources (income + receipts)': fmt(sources),
@@ -73,3 +82,16 @@ if (eligible * RULES.rebateRateOnInvestment < taxable * RULES.rebateCapOfTaxable
   const more = (taxable * RULES.rebateCapOfTaxable) / RULES.rebateRateOnInvestment - eligible;
   console.log(`Tip: about Tk ${fmt(more)} more eligible investment in the income year would give the full rebate.`);
 }
+
+if (carTaxDue !== carTaxPaid) {
+  console.log(`Car advance tax by the table is Tk ${fmt(carTaxDue)}; the data file shows Tk ${fmt(carTaxPaid)} paid (vehicles[].advanceTaxPaid). Only the amount on your payment receipts is a credit.`);
+}
+if (envSurcharge > 0) {
+  console.log(`Environmental surcharge for ${cars.length} motor cars: about Tk ${fmt(envSurcharge)} a year, collected at registration or fitness renewal. It is not part of this return's tax.`);
+}
+
+const notes = carryForward(d);
+const spouseFile = process.argv[3];
+if (spouseFile) notes.push(...spouseCheck(d, JSON.parse(fs.readFileSync(spouseFile, 'utf8'))));
+if (notes.length) console.log('\nCross-checks:\n- ' + notes.join('\n- ') + '\n');
+else console.log(`\nCross-checks passed${spouseFile ? ' (last year and spouse)' : ' (last year)'}.\n`);

@@ -132,6 +132,11 @@
   },
   "wealth": {
     "openingNetWealth": 1281050,
+    "lastYear": {
+      "netWealth": 1281050,
+      "assets": 1281050,
+      "liabilities": 0
+    },
     "otherReceipts": [],
     "otherOutflows": []
   },
