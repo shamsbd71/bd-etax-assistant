@@ -28,6 +28,10 @@
 
 **Missed the deadline?** File anyway; extra tax applies after 31 Dec; earlier years go through the circle or a practitioner.
 
+**My spouse has a TIN but skipped some years.** Each missed year is its own late return. In the portal a nil-income late year showed Tk 5,000 payable under section 174; confirm the amount on that year's Tax & Payment page. A year the portal does not offer is filed on paper at the circle. File the current year on time first, and start it from the last return actually filed.
+
+**I paid for my spouse's investments from my account.** It is a gift in both returns: an outflow in yours (Gift / Expenses not in IT-10BB), a receipt in theirs (Receipt of Gift and Others), same amount, with the bank transfers as proof. The investments are then listed in the spouse's return, not yours.
+
 **What do I need to keep?** Salary certificate, bank/DPS/FDR statements and tax certificates, fund certificates, deeds, donation/zakat receipts, challans, acknowledgements.
 
 **I don't know what to submit.** Four things: income (salary, business, rent, other), tax already deducted or paid, investments and donations for the rebate, and the wealth statement (what you own and owe on 30 June, plus yearly family expenses). Walk the user through them in that order, one question at a time, and name the portal tab each goes in.

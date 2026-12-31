@@ -13,6 +13,7 @@ export const RULES = {
   salaryExemptFraction: 1 / 3,
   rebateRateOnInvestment: 0.10,
   rebateCapOfTaxable: 0.03,
+  rebateMax: 750000,
   dpsAnnualCap: 120000,
   minimumTax: 5000,
 };

@@ -5,6 +5,8 @@
 - Assessment Year selector (top bar) changes every view; confirm the "Change" dialog.
 - Tax Record: Acknowledgement, Return, Challan, History. Pages load slowly; wait for content before concluding "no data".
 - Older years: archive.etaxnbr.gov.bd -> History -> Online Archive / Offline Archive.
+- A year filed on paper has no online copy: Tax Record -> Return shows "No Data Found. Submit your return in online first." Ask the user for the paper copy.
+- Revising a filed year: Submission -> Revised Return u/s 180(2). Once the window has closed the page says "Revised return submission time expired"; a correction then goes through the circle or a practitioner.
 - Also search the user's email for acknowledgement slips and bank/fund tax certificates.
 
 ## 2. Filing tabs (Submission -> Regular e-Return)
@@ -16,8 +18,11 @@
 6. **Donation (6th Schedule)** - category (e.g. As-Sunnah Foundation), donor bank/account, receipt no/date, receiver bank/account (user), amount.
 7. **Expenditure (IT-10BB)** - category totals + comments; expand collapsible groups; last year's tax paid and TDS under "Tax, Charges paid".
 8. **Assets & Liabilities (IT-10B)** - "Import and Autofill" from last year, then fix every row: remove last year's one-off items (e.g. a loss), update balances, add new purchases as new rows (Purchase), set required dropdowns (land type), add bank rows, liabilities. Read Summary -> Difference.
-9. **Tax & Payment** - read only: gross tax, rebate, TDS, net payable. Pay Now is the user's.
-10. **Return View** - full IT-11GA, IT-10BB, IT-10B. Final check.
+   - Sources of Fund -> "Other Receipts" opens a table (particulars, reference, amount) for real receipts such as a loan repaid to the user or a gift. On the printed IT-10B these appear under the fixed heading "Receipt of Gift and Others".
+   - If the Difference is negative, Save asks "You have shortage of fund, still want to continue?". Yes only saves the draft; it does not fix or submit anything. Explain the gap (wealth-statement.md) before going on.
+9. **Tax Exempted Income** - category (e.g. Foreign Remittance), country, payer, channel, bank, account no (user), amount. Only one Foreign Remittance entry is accepted: put several payers or countries in the one entry and add up the amounts.
+10. **Tax & Payment** - read only: gross tax, rebate, TDS, net payable. Pay Now is the user's.
+11. **Return View** - full IT-11GA, IT-10BB, IT-10B. Final check. The draft view has a "Submit Return" button at the bottom of the page: stop above it, the user submits.
 
 ## 3. Quirks
 - Totals recalculate only on real key events: click field, End, type, Backspace/Tab.

@@ -29,7 +29,7 @@ const r = d.rebate || {};
 const dpsPaid = Math.min(sum(r.dps, 'deposit'), RULES.dpsAnnualCap);
 const eligible = dpsPaid + sum(r.mutualFund, 'amount') + (r.lifeInsurance || 0) + (r.listedShares || 0) + (r.zakatFund || 0);
 const gross = slabTax(taxable);
-const rebate = Math.min(eligible * RULES.rebateRateOnInvestment, taxable * RULES.rebateCapOfTaxable);
+const rebate = Math.min(eligible * RULES.rebateRateOnInvestment, taxable * RULES.rebateCapOfTaxable, RULES.rebateMax);
 const payable = gross > 0 ? Math.max(gross - rebate, RULES.minimumTax) : 0;
 const net = payable - tds;
 
